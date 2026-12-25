@@ -1,0 +1,118 @@
+{
+  "release": "0.19.0-xiaozhi-native",
+  "project_version": "2.2.4-tars-native1",
+  "upstream": "https://github.com/78/xiaozhi-esp32",
+  "base": "local 2.2.4 source snapshot",
+  "idf": "5.5.3",
+  "chip": "esp32s3",
+  "board": "TARS PCB V1 N16R8",
+  "ota_config_url": "https://api.tenclass.net/xiaozhi/ota/",
+  "companion_required": false,
+  "cloud_firmware_replacement_enabled": false,
+  "full_image_sha256": "fc34c3521cd62057a0f280eb6e22e422178c08fafdd5b128b9cd8006f29808a0",
+  "full_image_bytes": 16777216,
+  "application_bytes": 2674464,
+  "assets_bytes": 2682935,
+  "blank_nvs_verified": true,
+  "hardware_pins_identical_to_public_0183": true,
+  "revision": "2026-12-17-mn7-9words",
+  "wake_threshold": 0.2,
+  "wake_pronunciations": [
+    "ni hao ta si",
+    "ni hao ta er si",
+    "ha lou ta si",
+    "ha lou ta er si",
+    "ni hao ta",
+    "ni hao ta er",
+    "ha lou ta",
+    "ha lou ta er",
+    "ha lou ti er"
+  ],
+  "wake_display": "TARS",
+  "segments": [
+    {
+      "offset": "0x0",
+      "file": "bin/bootloader.bin",
+      "bytes": 15056,
+      "sha256": "817eb90854dc8765cc6ac18643e23695a8003525890db6181684d711f5451baa"
+    },
+    {
+      "offset": "0x8000",
+      "file": "bin/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "4811619cacae08ef2e0e71b7220c6033a346ca5da7ca179082408c963ef530b5"
+    },
+    {
+      "offset": "0xd000",
+      "file": "bin/ota_data_initial.bin",
+      "bytes": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    },
+    {
+      "offset": "0x20000",
+      "file": "bin/xiaozhi.bin",
+      "bytes": 2674464,
+      "sha256": "767b1c0c4385b8cf0d29f476c756db276800e38a804a5864c5184377525799a3"
+    },
+    {
+      "offset": "0x800000",
+      "file": "bin/generated_assets.bin",
+      "bytes": 2682935,
+      "sha256": "5a04912891cb5f30e9c20119bce7d75b2829337225f9d8dd831c9946b9c884bf"
+    }
+  ],
+  "model": "mn7_cn",
+  "mic_gain": 1,
+  "servo_gpio": [
+    38,
+    39,
+    40,
+    41
+  ],
+  "servo_zeros_degrees": [
+    -10,
+    10,
+    15,
+    10
+  ],
+  "forward_frames": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      45,
+      45,
+      0
+    ],
+    [
+      10,
+      45,
+      45,
+      10
+    ],
+    [
+      10,
+      -30,
+      -30,
+      10
+    ],
+    [
+      0,
+      -30,
+      -30,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "phase_ms": 300,
+  "validation": "Installed app and assets verified on one TARS board. Full clean installation was not tested on a second board."
+}

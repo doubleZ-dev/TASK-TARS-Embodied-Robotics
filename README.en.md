@@ -2,7 +2,7 @@
 
 [中文](README.md) | **English**
 
-A personal DIY robot inspired by TARS from *Interstellar*. Four servos move its mechanism, two displays show expressions and status, and a PC Companion connects it to voice control and cloud conversation services.
+A DIY robot inspired by TARS from *Interstellar*. Four servos drive the mechanism and two displays show expressions and status. Choose standalone Xiaozhi AI for Wi-Fi operation or Companion for a PC-based setup.
 
 **Estimated materials cost: CNY 152.40 per robot, including provisional prices.** This includes board components, the bare PCB, printed parts, servos, displays, battery, audio modules, wiring and assembly screws. Shipping, labor, soldering consumables, packaging, losses, taxes and extra full-pack purchasing costs are excluded. A PC and cloud service charges are outside this materials budget.
 
@@ -21,19 +21,28 @@ The video is linked on Bilibili; no video file is uploaded to this repository.
 | PCB source | [TARS_PCB_2026-11-13.epro2](hardware/TARS_PCB_2026-11-13.epro2), EasyEDA Pro / LCEDA Pro |
 | Complete BOM and cost workbook | [Excel workbook](hardware/Project_TARS_V1_BOM_2026-11-13.xlsx), with board parts, purchased parts, fasteners and price evidence |
 | PC AI configuration | [Companion, API and Doubao voice cloning](docs/AI_SETUP.en.md) |
-| Complete software package | [TARS-0.18.3-public.zip](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/download/v0.18.3-public/TARS-0.18.3-public.zip) · [Release notes](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/tag/v0.18.3-public): firmware, matching source, daily voice Companion, USB debugging and setup instructions; replaces the two separate packages |
+| **Standalone Xiaozhi AI (test build)** | [Download TARS-0.19.0-xiaozhi-mn7-20261217.zip](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/download/v0.19.0-xiaozhi-mn7-20261217/TARS-0.19.0-xiaozhi-mn7-20261217.zip) · [Release notes](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/tag/v0.19.0-xiaozhi-mn7-20261217) · [Installation guide in Chinese](docs/releases/0.19.0-xiaozhi-mn7-20261217/AI_INSTALL.txt) |
+| PC Companion package | [TARS-0.18.3-public.zip](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/download/v0.18.3-public/TARS-0.18.3-public.zip) · [Release notes](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/tag/v0.18.3-public): firmware, matching source, daily voice Companion, USB debugging and setup instructions; replaces the two separate packages |
 | License | [CC BY-NC-SA 4.0](LICENSE.txt) for original materials; commercial use requires separate permission |
 
-## Release status and version boundaries
+## Standalone Xiaozhi AI 0.19.0 · MultiNet7
 
-- **0.18.3-public** is the current public software package. Download the original ZIP above and read `AI_INSTALL.txt`. Its `firmware-source/` and `companion/` contain the matching source. Historical `0.18.0-director` repository code is not this release's installation entry point.
+For TARS PCB V1 / ESP32-S3 N16R8. Connect to Wi-Fi and bind the device at [xiaozhi.me](https://xiaozhi.me/). Daily use requires internet access and works without a PC. Download the named ZIP above for the full image, installer and matching ESP-IDF source.
+
+- Nine Mandarin pronunciation variants, 20% threshold and 1× microphone gain. On one robot, 2 of 8 attempts with a soft final “s” in “hello Tars” triggered the device. Missed and false activations are possible. Press BOOT briefly while idle to start a conversation.
+- GPIO38 through GPIO41 use offsets of −10°, +10°, +15° and +10°. Both outer legs use a 10° logical angle in forward phases 3 and 4. Verify calibration for your build.
+- Disconnect servo power and connect USB data. Extract the ZIP, read [AI_INSTALL.txt](docs/releases/0.19.0-xiaozhi-mn7-20261217/AI_INSTALL.txt) and run `Flash-TARS.cmd` on Windows with Python installed. The installer backs up the device first. **A full flash clears Wi-Fi and pairing settings.** Keep backups and voice diagnostic logs private.
+
+## PC Companion 0.18.3
+
+- **0.18.3-public** is the PC Companion package. Download the original ZIP above and read `AI_INSTALL.txt`. Its `firmware-source/` and `companion/` contain the matching source. Historical `0.18.0-director` repository code is not this release's installation entry point.
 - Includes ESP32-S3 binaries, ESP-IDF source, daily voice service, servo web tools, configuration templates and installers/flashing tools. **The filming AI director is excluded.**
 - Targets Windows 10/11 x64, Python 3.13 x64 and TARS PCB V1 / ESP32-S3 N16R8. First installation downloads dependencies and an approximately 155 MB recognition model.
 - Each user generates their own TLS certificate and random pairing credentials locally and provisions the device over USB. Initial pairing requires neither the author's PC certificate nor a custom firmware build.
 - **The provider reports** successful ESP-IDF 5.5.3 builds, an independent reduced-source rebuild, clean Python dependency installation and local/simulated checks; see `VALIDATION.txt`. **Full 0.18.3 hardware and user-account cloud conversation acceptance are still pending.** Publication-time file/hash checks are not hardware validation.
 - Earlier original-robot firmware feedback and successful assembly of the current three-plate print project do not establish 0.18.3 hardware acceptance. Hardware files use the author's November 13, 2026 revision.
 
-## Capabilities and architecture
+## Companion capabilities and architecture
 
 | Subsystem | What it does |
 | --- | --- |
@@ -190,7 +199,9 @@ Check connections, moving-part clearance and switch/wire space before closing. U
 
 ### 11. Flash and perform initial checks
 
-Use the final author-confirmed package and instructions. For ESP32-S3 / 16 MB Flash, DIO / 80 MHz: bootloader at 0x0, partition table at 0x8000 and application at 0x10000. Existing devices with the same layout normally update only the application and retain NVS. Check displays, USB and mechanical zero before individual motion tests. See the AI setup guide for PC certificate requirements.
+For **standalone Xiaozhi**, use the [full image and its installer](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/tag/v0.19.0-xiaozhi-mn7-20261217). The partition layouts differ. Do not mix addresses or move application images between editions.
+
+For **PC Companion**, follow `tools/flash.py` and `flash-manifest.json` in the 0.18.3 ZIP. Provision your certificate via USB. For either edition, check displays, USB and mechanical zero before testing motion.
 
 ## Wiring reference
 
@@ -205,7 +216,7 @@ Use the final author-confirmed package and instructions. For ESP32-S3 / 16 MB Fl
 
 Disconnect power before wiring or soldering. Use the hardware project for detailed nets and pads, with the C7 purchasing correction above.
 
-## USB debugging tools
+## USB debugging tools for PC Companion
 
 1. Extract the **0.18.3-public complete package**, install Python 3.13 x64 and run root `Install.cmd`.
 2. Stop voice services, connect USB and run only one tool at a time.

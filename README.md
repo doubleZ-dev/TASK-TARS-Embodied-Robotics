@@ -2,7 +2,7 @@
 
 **中文** | [English](README.en.md)
 
-一台受《星际穿越》TARS 形象启发的个人 DIY 机器人：四路舵机驱动结构运动，双屏显示表情和状态，通过电脑端 Companion 接入语音控制与云端对话。
+一台受《星际穿越》TARS 形象启发的个人 DIY 机器人。四路舵机驱动运动，双屏显示表情和状态。语音可选联网独立运行的小智 AI 版，或配合电脑使用的 Companion 版。
 
 **预计单台物料成本：¥152.40，包含部分暂估单价。** 含 PCB 电子元件、裸板、打印件、舵机、屏幕、电池、音频模块、线材与装配螺钉；不含运费、人工、焊接耗材、包装、损耗、税费及整包采购的额外金额。电脑与云端服务不在物料预算内。
 
@@ -21,19 +21,28 @@
 | PCB 源工程 | [TARS_PCB_2026-11-13.epro2](hardware/TARS_PCB_2026-11-13.epro2)，嘉立创 EDA 专业版 |
 | 整机 BOM 与成本 | [Excel 工作簿](hardware/Project_TARS_V1_BOM_2026-11-13.xlsx)，含板载器件、外购件、螺钉和价格依据 |
 | 电脑端 AI 配置 | [Companion、API 与豆包音色克隆说明](docs/AI_SETUP.zh-CN.md) |
-| 完整软件安装包 | [TARS-0.18.3-public.zip](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/download/v0.18.3-public/TARS-0.18.3-public.zip) · [发布记录](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/tag/v0.18.3-public)：固件、对应源码、日常语音 Companion、USB 调试和安装说明；替代旧两个零散包 |
+| **小智 AI 独立版（测试版）** | [下载 TARS-0.19.0-xiaozhi-mn7-20261217.zip](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/download/v0.19.0-xiaozhi-mn7-20261217/TARS-0.19.0-xiaozhi-mn7-20261217.zip) · [发布记录](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/tag/v0.19.0-xiaozhi-mn7-20261217) · [安装说明](docs/releases/0.19.0-xiaozhi-mn7-20261217/AI_INSTALL.txt) |
+| 电脑 Companion 版 | [TARS-0.18.3-public.zip](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/download/v0.18.3-public/TARS-0.18.3-public.zip) · [发布记录](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/tag/v0.18.3-public)：固件、对应源码、日常语音 Companion、USB 调试和安装说明；替代旧两个零散包 |
 | 许可 | [CC BY-NC-SA 4.0](LICENSE.txt)：原创资料禁止未经授权的商业使用，商用请联系作者 |
 
-## 当前发布状态与版本边界
+## 小智 AI 独立版 0.19.0 · MultiNet7
 
-- 最新公开软件为 **0.18.3-public**。下载上方原始完整 ZIP，先读 `AI_INSTALL.txt`；其中 `firmware-source/` 与 `companion/` 是本版本配套源码。仓库旧 `0.18.0-director` 源码仅作历史参考，不是本版安装入口。
+适用于 TARS PCB V1 / ESP32-S3 N16R8。首次配网后在 [小智控制台](https://xiaozhi.me/) 绑定，日常使用需要互联网，无需常开电脑。下载上表中的专用 ZIP，内含完整镜像、安装器和对应的 ESP-IDF 源码。
+
+- 九种中文近似读法，阈值 20%，麦克风增益 1 倍。轻读 “hello Tars” 的单机测试中 8 次命中 2 次，均匹配“哈喽塔尔”。仍可能漏唤醒或误触发。空闲时可短按 BOOT 进入对话。
+- GPIO38 至 GPIO41 的零点依次为 −10°、+10°、+15°、+10°。前进第 3、4 阶段的两条外腿逻辑角为 10°。每台机器都应单独核对零点。
+- 断开舵机供电并保留 USB 数据连接。解压后先读 [AI_INSTALL.txt](docs/releases/0.19.0-xiaozhi-mn7-20261217/AI_INSTALL.txt)，再运行 `Flash-TARS.cmd`。安装器先备份原设备，随后写入完整镜像。**整机烧录会清除原网络与配对设置**。备份和语音诊断日志请留在本机。
+
+## 电脑 Companion 版 0.18.3
+
+- 电脑端配套版本为 **0.18.3-public**。下载上方原始完整 ZIP，先读 `AI_INSTALL.txt`；其中 `firmware-source/` 与 `companion/` 是本版本配套源码。仓库旧 `0.18.0-director` 源码仅作历史参考，不是本版安装入口。
 - 包含 ESP32-S3 固件、对应 ESP-IDF 源码、日常语音服务、舵机调试页面、配置模板与安装/烧录工具；**不含拍摄用 AI 导演台**。
 - Windows 10/11 x64、Python 3.13 x64；固件面向 TARS PCB V1 / ESP32-S3 N16R8。首次安装联网下载依赖和约 155 MB 的本地识别模型。
 - 每位用户在自己的电脑生成证书和随机配对凭据，通过 USB 写入设备；无需作者原机证书，也无需为首次配对重新编译固件。
 - **提供者报告**已通过 ESP-IDF 5.5.3 编译、精简源码独立重编译、干净 Python 环境及本地/模拟检查，详见包内 `VALIDATION.txt`。**0.18.3 完整实机与用户云端对话验收尚未完成**；本次发布的文件/哈希检查不等于实机通过。
 - 旧版原机烧录及当前三盘结构打印组装成功的反馈，不等于新版 0.18.3 实机验收。硬件资料采用作者的 2026-11-13 工程。
 
-## 功能与运行方式
+## Companion 版的功能与运行方式
 
 | 模块 | 功能 |
 | --- | --- |
@@ -190,7 +199,9 @@ flowchart LR
 
 ### 11. 烧录与首次检查
 
-以作者最后确认的固件包和烧录说明为准。ESP32-S3 / 16MB Flash，DIO / 80MHz：bootloader 0x0，分区表 0x8000，应用 0x10000。已有同分区设备通常只更新应用并保留 NVS。确认显示、USB 连接及机械零点，再逐项测试动作。0.18.3 首次证书通过 USB 配置，详见 AI 配置说明。优先使用完整包内 `tools/flash.py` 校验、确认设备身份并烧录。
+**小智独立版**请使用[完整镜像及配套安装器](https://github.com/doubleZ-dev/TASK-TARS-Embodied-Robotics/releases/tag/v0.19.0-xiaozhi-mn7-20261217)。分区布局与电脑端固件不同，不能混用分区地址或单刷应用程序。
+
+**电脑 Companion 版**请使用 0.18.3 压缩包内的 `tools/flash.py` 和 `flash-manifest.json` 核对设备并烧录。首次证书通过 USB 配置，详见电脑端 AI 配置说明。两版都需先核对显示、USB 和机械零点，再逐项测试动作。
 
 ## 接线速查
 
@@ -205,7 +216,7 @@ flowchart LR
 
 接线与焊接前断电。详细网络与焊盘位置以工程为准；采购 C7 时采用上文更正。
 
-## USB 调试工具
+## 电脑 Companion 版 USB 调试工具
 
 1. 解压 **0.18.3-public 完整包**，安装 Python 3.13 x64，运行包根目录 `Install.cmd`。
 2. 停止语音服务，USB 连接机器人，一次只运行一个工具。
